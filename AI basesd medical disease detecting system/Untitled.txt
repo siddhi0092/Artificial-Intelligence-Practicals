@@ -1,0 +1,65 @@
+
+
+#define diseases and their symptoms as a dictionary 
+diseases = {
+    'Common cold' : ['Fever', 'cough', 'sore throat', 'runny nose', 'headache'],
+    'Flyu' : ['Fever', 'cough', 'body ache', 'fatigue', 'headache', 'chills'],
+    'COVID-19' : ['Fever', 'cough', 'fatigue', 'loss of taste', 'loss of smell', 'difficulty breathing'],
+    'Malaria' : ['Fever', 'chills', 'sweating', 'nausea', 'headache'],
+    'Common cold' : ['Fever', 'rash', 'muscle pain', 'joint pain', 'headache'],
+}
+
+#Function to ask user about symptoms and collect confirmed ones
+
+def ask_symptoms(symptom_list):
+    print("Please answer yes/no:")             #Inform user about input format
+    user_symptoms = set()                      #Create empty set to store user symptoms in list
+    for symptom in symptom_list:               #Loop over each symptom in list
+        while True:                            #Loop until valid input received
+            ans = input(f"Do you have {symptom}? ").strip().lower()   #ask user symptom question 
+            #If user says yes
+            if ans in ['yes' , 'y']:               
+                user_symptoms.add(sympton)    #add symptom to set
+                break                   #exit inner loop and ask the next question
+            elif ans in ['no', 'n']:     #if user says no exit inner loop
+                break                   
+            else:
+                print("Answer yes or no only.")  #ask again if invalid input
+    return user_symptoms     #return set of symptoms user has 
+
+#Find diseases that mathc user symptoms 
+
+def diagnose():
+    #Get all symptoms from diseases 
+    all_symptoms = set()   #empty set or all unique symptoms
+    for symptoms in diseases.values():   #loop over symptom lists of each disease
+        all_symptoms.update(symptoms)  #add symptoms to the set
+    
+    #Ask the user about all symptoms 
+    user_symptoms = ask_symptoms(sorted(all_symptoms))
+
+    #calculate how well each disease matches 
+    disease_scores = {}  #Dictionary to store match score for each disease 
+    for disease, symptoms in diseases.items():
+        matched = user_symptoms.intersection(symptoms)
+        score = len(matched) / len(symptoms)
+        disease_scores[diseases] = score  #store score for sidease
+
+    max_score = max(disease_scores.values())  
+    threshold = 0.5  #minimum required match score 
+
+    #Select diseases that match best and meet threshold 
+    possible_diseases = [d for d, score in disease_scores.items() if score == max_score and score >= threshold]
+
+    #show results 
+    if possible_diseases: 
+        print("\nYou may have:")
+        for d in possible_diseases:    #Loop over possible diseases 
+            print(f"-{d} ({disease_scores[d]*100:.0f}%match)")
+    else:
+        print("\nNo matching diseases found.")
+
+if __name__ == "__main__":
+    print("Welcome to medical disgnosis System \n")
+    diagnose()
+             check for errros 
